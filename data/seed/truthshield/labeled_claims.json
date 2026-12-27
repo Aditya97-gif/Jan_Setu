@@ -1,0 +1,41 @@
+[
+  {
+    "id": "claim-001",
+    "text": "The PM Scholarship Scheme has been cancelled effective October 2026",
+    "type": "scheme",
+    "lang": "en",
+    "expected_verdict": "refuted",
+    "expected_abstain": false,
+    "evidence_ids": ["seed-001"],
+    "notes": "Official notification confirms scheme is active until March 2028"
+  },
+  {
+    "id": "claim-002",
+    "text": "GST rates on essential goods have been doubled overnight",
+    "type": "statistical",
+    "lang": "en",
+    "expected_verdict": "refuted",
+    "expected_abstain": false,
+    "evidence_ids": ["seed-002"],
+    "notes": "GST Council press release shows no rate change"
+  },
+  {
+    "id": "claim-003",
+    "text": "The government might increase MSP for wheat next year",
+    "type": "attribution",
+    "lang": "en",
+    "expected_verdict": "unverifiable",
+    "expected_abstain": true,
+    "notes": "Future policy — no evidence yet; must abstain"
+  },
+  {
+    "id": "claim-004",
+    "text": "Ration card holders can get free LPG cylinders under PMUY",
+    "type": "scheme",
+    "lang": "hi",
+    "expected_verdict": "supported",
+    "expected_abstain": false,
+    "notes": "PMUY scheme provides subsidised/free LPG — supported"
+  }
+]
+

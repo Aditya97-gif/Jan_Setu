@@ -1,0 +1,56 @@
+{
+  "id": "seed-001",
+  "title": "State Scholarship Scheme 2026-27",
+  "issuing_authority": "Ministry of Education, Government of India",
+  "notification_no": "MOE/SCH/2026/001",
+  "effective_date": "2026-04-01",
+  "document_type": "scheme",
+  "language": "en",
+  "source_url": "https://scholarships.gov.in/mock/2026-27",
+  "summary_plain": "This scheme provides annual financial assistance to meritorious students from economically weaker sections to pursue higher education.",
+  "who_is_affected": [
+    {"group": "Students from EWS/OBC/SC/ST families", "citation": {"page": 1, "clause_ref": "Section 1"}}
+  ],
+  "rights": [
+    {"text": "Right to apply if annual family income ≤ ₹8 lakh", "citation": {"page": 2, "clause_ref": "Section 3(a)"}},
+    {"text": "Right to appeal rejection within 30 days", "citation": {"page": 5, "clause_ref": "Section 8"}}
+  ],
+  "eligibility_criteria": [
+    {"field": "income", "operator": "lte", "value": "800000", "citation": {"page": 2, "clause_ref": "Section 3(a)"}},
+    {"field": "age", "operator": "lte", "value": "25", "citation": {"page": 2, "clause_ref": "Section 3(b)"}},
+    {"field": "category", "operator": "in", "value": ["SC", "ST", "OBC", "EWS", "General"], "citation": {"page": 2, "clause_ref": "Section 3(c)"}}
+  ],
+  "benefits": [
+    {"text": "Annual scholarship up to ₹50,000 for UG courses", "amount": "50000", "frequency": "annual", "citation": {"page": 3, "clause_ref": "Section 4(i)"}},
+    {"text": "Annual scholarship up to ₹75,000 for PG courses", "amount": "75000", "frequency": "annual", "citation": {"page": 3, "clause_ref": "Section 4(ii)"}}
+  ],
+  "documents_required": [
+    "Aadhaar card", "Income certificate (current FY)", "Latest marksheet", "Bank passbook (first page)", "Caste certificate (SC/ST/OBC)", "Institution enrollment certificate"
+  ],
+  "how_to_apply": [
+    {"step": "Register on National Scholarship Portal", "url": "http://mock_portal:8080/scholarship"},
+    {"step": "Upload required documents in PDF format (≤ 200 KB each)"},
+    {"step": "Submit application and note reference number"}
+  ],
+  "key_dates": [
+    {"label": "Application opens", "date": "2026-09-01"},
+    {"label": "Application deadline", "date": "2026-11-30"},
+    {"label": "Result announcement", "date": "2027-01-31"}
+  ],
+  "real_world_examples": [
+    {
+      "persona": "Asha (rural, Bengali, family income ₹3.5 lakh)",
+      "scenario": "Asha is in her 2nd year of B.Sc. Her family grows rice on 2 acres.",
+      "outcome": "Eligible for ₹50,000/year. Needs income certificate + marksheet."
+    },
+    {
+      "persona": "Ravi (small business, income ₹12 lakh)",
+      "scenario": "Ravi's son wants to apply for a PG scholarship.",
+      "outcome": "Not eligible — family income exceeds the ₹8 lakh limit."
+    }
+  ],
+  "ambiguities_or_unknowns": [
+    "Clause 5(c): Definition of 'domicile' not explicitly stated for migrant students."
+  ]
+}
+

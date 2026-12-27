@@ -1,0 +1,131 @@
+service_id: farm_subsidy
+name: PM Kisan Farm Input Subsidy
+description: Apply for direct benefit transfer farm input subsidy
+category: agriculture
+portal_url: http://mock_portal:5050
+estimated_minutes: 15
+
+required_fields:
+  - field: farmer_name
+    portal_label: Farmer Name
+    type: text
+    required: true
+  - field: aadhaar
+    portal_label: Aadhaar Number
+    type: text
+    required: true
+  - field: land_area_acres
+    portal_label: Land Area (acres)
+    type: number
+    required: true
+  - field: crop_type
+    portal_label: Crop Type
+    type: select
+    options: [Rice, Wheat, Cotton, Sugarcane, Pulses, Vegetables, Other]
+    required: true
+  - field: bank_account
+    portal_label: Bank Account Number
+    type: text
+    required: true
+  - field: ifsc_code
+    portal_label: IFSC Code
+    type: text
+    required: true
+  - field: district
+    portal_label: District
+    type: text
+    required: true
+  - field: village
+    portal_label: Village
+    type: text
+    required: true
+
+documents_required:
+  - Aadhaar Card
+  - Land Records (Khata/Patta)
+  - Bank Passbook
+  - Crop Sowing Declaration
+
+steps:
+  - step_id: f1_navigate
+    action: navigate
+    target: /subsidy
+    description: Navigate to subsidy application
+
+  - step_id: f2_name
+    action: type
+    selector: "#farmer_name"
+    value_from_field: farmer_name
+    description: Enter farmer name
+
+  - step_id: f3_aadhaar
+    action: type
+    selector: "#aadhaar"
+    value_from_field: aadhaar
+    description: Enter Aadhaar number
+
+  - step_id: f4_land
+    action: type
+    selector: "#land_area_acres"
+    value_from_field: land_area_acres
+    description: Enter land area
+
+  - step_id: f5_crop
+    action: select
+    selector: "#crop_type"
+    value_from_field: crop_type
+    description: Select crop type
+
+  - step_id: f6_submit_step1
+    action: click
+    selector: "button[type=submit]"
+    description: Submit step 1
+
+  - step_id: f7_bank
+    action: navigate
+    target: /subsidy/step2
+    description: Navigate to bank details
+
+  - step_id: f8_account
+    action: type
+    selector: "#bank_account"
+    value_from_field: bank_account
+    description: Enter bank account
+
+  - step_id: f9_ifsc
+    action: type
+    selector: "#ifsc_code"
+    value_from_field: ifsc_code
+    description: Enter IFSC
+
+  - step_id: f10_district
+    action: type
+    selector: "#district"
+    value_from_field: district
+    description: Enter district
+
+  - step_id: f11_village
+    action: type
+    selector: "#village"
+    value_from_field: village
+    description: Enter village
+
+  - step_id: f12_submit_step2
+    action: click
+    selector: "button[type=submit]"
+    description: Submit step 2
+
+  - step_id: f13_human_review
+    action: ask_human
+    prompt: "All details filled. Please verify before final submission. The application will be submitted to PM-KISAN portal. Confirm?"
+    description: Human-in-the-loop final confirmation
+
+  - step_id: f14_submit
+    action: click
+    selector: "#submit_application"
+    description: Final submission
+
+  - step_id: f15_receipt
+    action: extract_receipt
+    description: Extract acknowledgement number
+

@@ -1,0 +1,13 @@
+[
+  {"id":"TKT-H001","category":"pothole","severity_label":"high","severity_score":74,"status":"resolved","ward":"W12","lat":28.624,"lon":77.214,"reported_at":"2026-10-01T08:00:00Z","resolved_at":"2026-10-02T18:00:00Z","resolution_h":34,"authority":"AUTH-ROADS","votes":12},
+  {"id":"TKT-H002","category":"water_leak","severity_label":"critical","severity_score":91,"status":"resolved","ward":"W05","lat":28.615,"lon":77.212,"reported_at":"2026-10-02T10:00:00Z","resolved_at":"2026-10-02T19:00:00Z","resolution_h":9,"authority":"AUTH-WATER","votes":28},
+  {"id":"TKT-H003","category":"streetlight","severity_label":"low","severity_score":22,"status":"resolved","ward":"W08","lat":28.622,"lon":77.203,"reported_at":"2026-10-03T20:00:00Z","resolved_at":"2026-10-06T14:00:00Z","resolution_h":66,"authority":"AUTH-LIGHT","votes":4},
+  {"id":"TKT-H004","category":"garbage","severity_label":"medium","severity_score":45,"status":"resolved","ward":"W01","lat":28.613,"lon":77.207,"reported_at":"2026-10-04T07:30:00Z","resolved_at":"2026-10-05T16:00:00Z","resolution_h":32.5,"authority":"AUTH-WASTE","votes":8},
+  {"id":"TKT-H005","category":"road_damage","severity_label":"high","severity_score":78,"status":"in_progress","ward":"W12","lat":28.623,"lon":77.216,"reported_at":"2026-10-30T09:00:00Z","resolved_at":null,"resolution_h":null,"authority":"AUTH-ROADS","votes":19},
+  {"id":"TKT-H006","category":"sewage_overflow","severity_label":"critical","severity_score":95,"status":"resolved","ward":"W05","lat":28.614,"lon":77.211,"reported_at":"2026-10-10T06:00:00Z","resolved_at":"2026-10-10T14:00:00Z","resolution_h":8,"authority":"AUTH-WATER","votes":41},
+  {"id":"TKT-H007","category":"pothole","severity_label":"medium","severity_score":54,"status":"resolved","ward":"W01","lat":28.612,"lon":77.208,"reported_at":"2026-10-12T11:00:00Z","resolved_at":"2026-10-14T10:00:00Z","resolution_h":47,"authority":"AUTH-ROADS","votes":6},
+  {"id":"TKT-H008","category":"tree_fall","severity_label":"high","severity_score":82,"status":"resolved","ward":"W08","lat":28.625,"lon":77.201,"reported_at":"2026-10-15T16:30:00Z","resolved_at":"2026-10-15T22:00:00Z","resolution_h":5.5,"authority":"AUTH-ROADS","votes":33},
+  {"id":"TKT-H009","category":"streetlight","severity_label":"medium","severity_score":38,"status":"open","ward":"W01","lat":28.611,"lon":77.205,"reported_at":"2026-10-28T21:00:00Z","resolved_at":null,"resolution_h":null,"authority":"AUTH-LIGHT","votes":3},
+  {"id":"TKT-H010","category":"garbage","severity_label":"low","severity_score":18,"status":"resolved","ward":"W12","lat":28.626,"lon":77.217,"reported_at":"2026-10-20T08:00:00Z","resolved_at":"2026-10-22T14:00:00Z","resolution_h":54,"authority":"AUTH-WASTE","votes":2}
+]
+

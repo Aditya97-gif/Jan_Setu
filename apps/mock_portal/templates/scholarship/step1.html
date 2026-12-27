@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>State Scholarship Portal — Step 1</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f0f0e8; color: #333; margin: 0; }
+    .header { background: #1a3055; color: white; padding: 10px 20px; }
+    .header h1 { font-size: 18px; margin: 0; }
+    .container { max-width: 700px; margin: 20px auto; background: white; padding: 20px; border: 1px solid #ccc; }
+    .step-bar { display: flex; gap: 0; margin-bottom: 20px; }
+    .step { flex: 1; padding: 6px; text-align: center; font-size: 11px; background: #e0e0e0; border-right: 1px solid #ccc; }
+    .step.active { background: #1a3055; color: white; }
+    label { display: block; font-size: 13px; margin-bottom: 3px; font-weight: bold; }
+    input, select { width: 100%; padding: 6px; font-size: 13px; border: 1px solid #aaa; margin-bottom: 12px; box-sizing: border-box; }
+    .req { color: red; }
+    .btn { padding: 8px 24px; background: #1a3055; color: white; border: none; font-size: 13px; cursor: pointer; }
+    .error { background: #ffe0e0; border: 1px solid red; padding: 8px; font-size: 12px; margin-bottom: 12px; color: #900; }
+    .breadcrumb { font-size: 11px; color: #777; margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+<div class="header"><h1>🏛️ State Scholarship Portal — Personal Details</h1></div>
+<div class="container">
+  <div class="breadcrumb">Home → Scholarship → Step 1: Personal Details</div>
+  <div class="step-bar">
+    <div class="step active">1. Personal Info</div>
+    <div class="step">2. Category &amp; Income</div>
+    <div class="step">3. Documents</div>
+    <div class="step">4. OTP Verify</div>
+    <div class="step">5. Review &amp; Submit</div>
+  </div>
+  {% if error %}<div class="error">❌ {{ error }}</div>{% endif %}
+  <form method="POST">
+    <label for="name">Full Name <span class="req">*</span></label>
+    <input type="text" id="name" name="name" placeholder="As per Aadhaar card" required>
+
+    <label for="dob">Date of Birth <span class="req">*</span></label>
+    <input type="date" id="dob" name="dob" required>
+
+    <label for="mobile">Mobile Number <span class="req">*</span></label>
+    <input type="tel" id="mobile" name="mobile" placeholder="10-digit number" maxlength="10" required>
+
+    <label for="email">Email Address</label>
+    <input type="email" id="email" name="email" placeholder="Optional">
+
+    <label for="aadhaar">Aadhaar Number <span class="req">*</span></label>
+    <input type="text" id="aadhaar" name="aadhaar" placeholder="12-digit Aadhaar" maxlength="12" required>
+
+    <button class="btn" type="submit">Next → Step 2</button>
+  </form>
+  <p style="font-size:11px;color:#777;margin-top:15px;">
+    * Mandatory fields. Information will be verified against government records.
+  </p>
+</div>
+</body>
+</html>
+

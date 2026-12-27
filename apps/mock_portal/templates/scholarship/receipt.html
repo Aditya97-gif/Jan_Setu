@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Application Submitted — Scholarship Receipt</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f0f0e8; color: #333; margin: 0; }
+    .header { background: #1a3055; color: white; padding: 10px 20px; }
+    .header h1 { font-size: 18px; margin: 0; }
+    .container { max-width: 600px; margin: 40px auto; background: white; padding: 30px; border: 2px solid #4a7a4a; text-align: center; }
+    .success-icon { font-size: 48px; margin-bottom: 10px; }
+    .ref-box { background: #e8f4e8; border: 2px dashed #4a7a4a; padding: 15px; margin: 20px 0;
+               font-size: 22px; font-family: monospace; color: #1a3055; font-weight: bold; letter-spacing: 2px; }
+    .detail-row { display: flex; justify-content: space-between; font-size: 13px; padding: 4px 0; border-bottom: 1px solid #eee; }
+    .btn { display: inline-block; padding: 8px 20px; background: #1a3055; color: white;
+           text-decoration: none; font-size: 13px; margin: 5px; }
+    .ai-note { background: #fff8e0; border: 1px solid #e6c00a; padding: 8px; font-size: 11px; margin-top: 15px; text-align: left; }
+  </style>
+</head>
+<body>
+<div class="header"><h1>🏛️ Scholarship Portal — Application Receipt</h1></div>
+<div class="container">
+  <div class="success-icon">✅</div>
+  <h2 style="color:#4a7a4a;font-size:18px;">Application Submitted Successfully!</h2>
+  <p style="font-size:13px;">Your scholarship application has been received and is under review.</p>
+
+  <div class="ref-box">{{ ref_no }}</div>
+
+  <div style="text-align:left;margin:15px 0;">
+    <div class="detail-row"><span>Scheme:</span><span>{{ scheme }}</span></div>
+    <div class="detail-row"><span>Submission Date:</span><span>{{ date }}</span></div>
+    <div class="detail-row"><span>Status:</span><span style="color:orange;">🟡 Under Review</span></div>
+    <div class="detail-row"><span>Expected Processing:</span><span>15–30 working days</span></div>
+  </div>
+
+  <p style="font-size:12px;color:#555;">
+    Save your reference number. Use it to check status at <strong>/status/{{ ref_no }}</strong>
+  </p>
+
+  <a class="btn" href="/status/{{ ref_no }}">Check Status</a>
+  <a class="btn" href="/">Return to Home</a>
+
+  <div class="ai-note">
+    🤖 <strong>Jan Setu ServiceBot:</strong> This receipt was obtained autonomously.
+    Reference: <code>{{ ref_no }}</code> has been logged in your audit trail.
+    <a href="#">View run log →</a>
+  </div>
+</div>
+</body>
+</html>
+

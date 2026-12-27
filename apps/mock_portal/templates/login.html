@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Login</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #f0f0e8; display:flex; justify-content:center; align-items:center; min-height:100vh; margin:0; }
+  .box { background:white; border:1px solid #ccc; padding:30px; width:350px; }
+  h2 { font-size:16px; color:#1a3055; margin:0 0 15px; }
+  input { width:100%; padding:7px; font-size:13px; border:1px solid #aaa; margin-bottom:10px; box-sizing:border-box; }
+  .btn { width:100%; padding:9px; background:#1a3055; color:white; border:none; font-size:13px; cursor:pointer; }
+  .session-msg { background:#ffe0e0; border:1px solid red; padding:8px; font-size:12px; margin-bottom:10px; color:#900; }
+</style>
+</head>
+<body>
+<div class="box">
+  <h2>🏛️ {{ service }} — Login</h2>
+  <div class="session-msg">⏱️ Your session has expired. Please log in again.</div>
+  <form method="POST">
+    <input type="text" name="username" placeholder="User ID / Aadhaar" required>
+    <input type="password" name="password" placeholder="Password" required>
+    <button class="btn" type="submit">Login</button>
+  </form>
+  <p style="font-size:11px;color:#777;margin-top:10px;">Forgot password? Contact helpdesk: 1800-XXX-XXXX</p>
+</div>
+</body>
+</html>
+

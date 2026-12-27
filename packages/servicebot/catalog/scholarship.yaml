@@ -1,0 +1,151 @@
+service_id: scholarship
+name: Post-Matric Scholarship Application
+description: Apply for state post-matric scholarship for SC/ST/OBC students
+category: education
+portal_url: http://mock_portal:5050
+estimated_minutes: 12
+documents_required:
+  - Aadhaar Card
+  - Marksheet (Class 10/12)
+  - Income Certificate
+  - Caste Certificate
+  - Bank Passbook (first page)
+
+required_fields:
+  - field: full_name
+    portal_label: Full Name
+    type: text
+    required: true
+  - field: dob
+    portal_label: Date of Birth
+    type: date
+    required: true
+  - field: category
+    portal_label: Category (SC/ST/OBC/General)
+    type: select
+    options: [SC, ST, OBC, General]
+    required: true
+  - field: annual_income
+    portal_label: Annual Family Income
+    type: number
+    required: true
+  - field: class_passed
+    portal_label: Last Class Passed
+    type: text
+    required: true
+  - field: marks_percent
+    portal_label: Marks Percentage
+    type: number
+    required: true
+  - field: bank_account
+    portal_label: Bank Account Number
+    type: text
+    required: true
+  - field: ifsc_code
+    portal_label: IFSC Code
+    type: text
+    required: true
+  - field: mobile
+    portal_label: Mobile Number
+    type: tel
+    required: true
+
+steps:
+  - step_id: s1_personal_details
+    action: navigate
+    target: /scholarship
+    description: Navigate to scholarship step 1 - personal details
+
+  - step_id: s2_fill_name
+    action: type
+    selector: "#name"
+    value_from_field: full_name
+    description: Enter full name
+
+  - step_id: s3_fill_dob
+    action: type
+    selector: "#dob"
+    value_from_field: dob
+    description: Enter date of birth
+
+  - step_id: s4_fill_category
+    action: select
+    selector: "#category"
+    value_from_field: category
+    description: Select category
+
+  - step_id: s5_fill_income
+    action: type
+    selector: "#annual_income"
+    value_from_field: annual_income
+    description: Enter annual income
+
+  - step_id: s6_submit_step1
+    action: click
+    selector: "button[type=submit], input[type=submit]"
+    description: Submit step 1
+
+  - step_id: s7_academic_details
+    action: navigate
+    target: /scholarship/step2
+    description: Navigate to step 2 - academic details
+
+  - step_id: s8_fill_class
+    action: type
+    selector: "#class_passed"
+    value_from_field: class_passed
+    description: Enter last class passed
+
+  - step_id: s9_fill_marks
+    action: type
+    selector: "#marks_percent"
+    value_from_field: marks_percent
+    description: Enter marks percentage
+
+  - step_id: s10_submit_step2
+    action: click
+    selector: "button[type=submit]"
+    description: Submit step 2
+
+  - step_id: s11_bank_details
+    action: navigate
+    target: /scholarship/step3
+    description: Navigate to step 3 - bank details
+
+  - step_id: s12_fill_account
+    action: type
+    selector: "#bank_account"
+    value_from_field: bank_account
+    description: Enter bank account number
+
+  - step_id: s13_fill_ifsc
+    action: type
+    selector: "#ifsc_code"
+    value_from_field: ifsc_code
+    description: Enter IFSC code
+
+  - step_id: s14_fill_mobile
+    action: type
+    selector: "#mobile"
+    value_from_field: mobile
+    description: Enter mobile number
+
+  - step_id: s15_submit_step3
+    action: click
+    selector: "button[type=submit]"
+    description: Submit step 3
+
+  - step_id: s16_human_review
+    action: ask_human
+    prompt: "Please review the form before final submission. All details look correct. Confirm to proceed?"
+    description: Human-in-the-loop confirmation gate
+
+  - step_id: s17_final_submit
+    action: click
+    selector: "#submit_application"
+    description: Submit final application
+
+  - step_id: s18_extract_receipt
+    action: extract_receipt
+    description: Extract reference number from receipt page
+

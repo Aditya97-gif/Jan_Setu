@@ -1,0 +1,27 @@
+{
+  "type": "FeatureCollection",
+  "name": "Ward Boundaries — Demo City",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {"ward_id": "W01", "ward_name": "Ward 1 — Central Market", "population": 42000},
+      "geometry": {"type": "Polygon", "coordinates": [[[77.200, 28.610],[77.210, 28.610],[77.210, 28.620],[77.200, 28.620],[77.200, 28.610]]]}
+    },
+    {
+      "type": "Feature",
+      "properties": {"ward_id": "W05", "ward_name": "Ward 5 — Old City", "population": 65000},
+      "geometry": {"type": "Polygon", "coordinates": [[[77.210, 28.610],[77.220, 28.610],[77.220, 28.620],[77.210, 28.620],[77.210, 28.610]]]}
+    },
+    {
+      "type": "Feature",
+      "properties": {"ward_id": "W08", "ward_name": "Ward 8 — North Extension", "population": 38000},
+      "geometry": {"type": "Polygon", "coordinates": [[[77.200, 28.620],[77.210, 28.620],[77.210, 28.630],[77.200, 28.630],[77.200, 28.620]]]}
+    },
+    {
+      "type": "Feature",
+      "properties": {"ward_id": "W12", "ward_name": "Ward 12 — Industrial Zone", "population": 55000},
+      "geometry": {"type": "Polygon", "coordinates": [[[77.210, 28.620],[77.220, 28.620],[77.220, 28.630],[77.210, 28.630],[77.210, 28.620]]]}
+    }
+  ]
+}
+

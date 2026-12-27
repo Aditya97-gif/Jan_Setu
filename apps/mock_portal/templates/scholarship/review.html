@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Review & Submit — Scholarship</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f0f0e8; color: #333; margin: 0; }
+    .header { background: #1a3055; color: white; padding: 10px 20px; }
+    .header h1 { font-size: 18px; margin: 0; }
+    .container { max-width: 700px; margin: 20px auto; background: white; padding: 20px; border: 1px solid #ccc; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 15px; }
+    td { padding: 6px 10px; border-bottom: 1px solid #eee; }
+    td:first-child { font-weight: bold; width: 200px; color: #555; }
+    .declaration { background: #fffbcc; border: 1px solid #e6c00a; padding: 12px; font-size: 12px; margin: 15px 0; }
+    .btn-submit { padding: 10px 30px; background: #4a7a4a; color: white; border: none; font-size: 14px; font-weight: bold; cursor: pointer; }
+    .error { background: #ffe0e0; border: 1px solid red; padding: 8px; font-size: 12px; margin-bottom: 12px; color: #900; }
+    .warning { color: #900; font-size: 12px; margin-top: 10px; }
+  </style>
+</head>
+<body>
+<div class="header"><h1>🏛️ Review & Submit — Scholarship Application</h1></div>
+<div class="container">
+  {% if error %}<div class="error">❌ {{ error }}</div>{% endif %}
+  <p style="font-size:13px;"><strong>Please review all details carefully before submitting. Changes cannot be made after submission.</strong></p>
+
+  <table>
+    <tr><td>Full Name</td><td>{{ data.get('name', 'N/A') }}</td></tr>
+    <tr><td>Date of Birth</td><td>{{ data.get('dob', 'N/A') }}</td></tr>
+    <tr><td>State</td><td>{{ data.get('state', 'N/A') }}</td></tr>
+    <tr><td>Category</td><td>{{ data.get('category', 'N/A') }}</td></tr>
+    <tr><td>Annual Income</td><td>₹{{ data.get('income', 'N/A') }}</td></tr>
+  </table>
+
+  <div class="declaration">
+    <strong>Declaration:</strong> I hereby declare that the information provided is true and correct to the best of my knowledge.
+    I am aware that providing false information will lead to disqualification and legal action under applicable laws.
+    <br><br>
+    <form method="POST">
+      <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;">
+        <input type="checkbox" name="confirmed" value="yes" style="margin-top:2px;width:auto;" required>
+        <span>I have read and agree to the above declaration. I confirm that all uploaded documents are genuine.</span>
+      </label>
+      <br>
+      <button class="btn-submit" type="submit">✅ Submit Application</button>
+    </form>
+  </div>
+  <p class="warning">⚠️ This action is irreversible. Jan Setu ServiceBot requires your explicit confirmation before submission.</p>
+</div>
+</body>
+</html>
+

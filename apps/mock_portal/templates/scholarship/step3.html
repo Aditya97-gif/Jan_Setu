@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>State Scholarship Portal — Step 3: Documents</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f0f0e8; color: #333; margin: 0; }
+    .header { background: #1a3055; color: white; padding: 10px 20px; }
+    .header h1 { font-size: 18px; margin: 0; }
+    .container { max-width: 700px; margin: 20px auto; background: white; padding: 20px; border: 1px solid #ccc; }
+    .step-bar { display: flex; gap: 0; margin-bottom: 20px; }
+    .step { flex: 1; padding: 6px; text-align: center; font-size: 11px; background: #e0e0e0; border-right: 1px solid #ccc; }
+    .step.active { background: #1a3055; color: white; }
+    .step.done { background: #4a7a4a; color: white; }
+    label { display: block; font-size: 13px; margin-bottom: 3px; font-weight: bold; }
+    input[type=file] { width: 100%; padding: 4px; font-size: 12px; border: 1px solid #aaa; margin-bottom: 12px; }
+    .btn { padding: 8px 24px; background: #1a3055; color: white; border: none; font-size: 13px; cursor: pointer; }
+    .error { background: #ffe0e0; border: 1px solid red; padding: 8px; font-size: 12px; margin-bottom: 12px; color: #900; }
+    .doc-req { background: #e8f4e8; border: 1px solid #4a7a4a; padding: 8px; font-size: 11px; margin-bottom: 15px; }
+    .captcha-box { border: 2px solid #1a3055; display: inline-block; padding: 10px 20px;
+                   font-size: 22px; font-family: 'Courier New', monospace; letter-spacing: 6px;
+                   background: repeating-linear-gradient(45deg, #f0f0f0, #f0f0f0 2px, #fff 2px, #fff 8px);
+                   color: #1a3055; font-weight: bold; user-select: none; margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+<div class="header"><h1>🏛️ State Scholarship Portal — Document Upload</h1></div>
+<div class="container">
+  <div class="step-bar">
+    <div class="step done">1. Personal ✓</div>
+    <div class="step done">2. Category ✓</div>
+    <div class="step active">3. Documents</div>
+    <div class="step">4. OTP</div>
+    <div class="step">5. Review</div>
+  </div>
+  {% if error %}<div class="error">❌ {{ error }}</div>{% endif %}
+  <div class="doc-req">
+    📋 <strong>Required documents:</strong> Aadhaar copy (PDF ≤ 200 KB), Income certificate (PDF ≤ 200 KB),
+    Marksheet (PDF ≤ 200 KB), Passport photo (JPG, 20–50 KB), Caste certificate if applicable (PDF ≤ 200 KB)
+  </div>
+  <form method="POST" enctype="multipart/form-data">
+    <label>Aadhaar Card Copy (PDF, ≤ 200 KB) *</label>
+    <input type="file" name="aadhaar_copy" accept=".pdf" required>
+
+    <label>Income Certificate (PDF, ≤ 200 KB) *</label>
+    <input type="file" name="income_cert" accept=".pdf" required>
+
+    <label>Latest Marksheet (PDF, ≤ 200 KB) *</label>
+    <input type="file" name="marksheet" accept=".pdf" required>
+
+    <label>Passport Photo (JPG, 20–50 KB) *</label>
+    <input type="file" name="photo" accept=".jpg,.jpeg" required>
+
+    {% if chaos %}
+    <div style="margin: 15px 0;">
+      <label>Security Verification — Type the characters shown below *</label>
+      <div class="captcha-box">{{ captcha }}</div><br>
+      <input type="text" name="captcha" placeholder="Enter characters above" style="width:200px;" required>
+      <p style="font-size:11px;color:#777;">Cannot read? <a href="#">Refresh CAPTCHA</a> | <a href="#">Audio CAPTCHA</a></p>
+    </div>
+    {% endif %}
+
+    <button class="btn" type="submit">Next → OTP Verification</button>
+  </form>
+</div>
+</body>
+</html>
+

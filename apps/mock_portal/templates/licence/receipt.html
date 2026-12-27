@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>DL Renewal Receipt</title>
+<style>
+  body{font-family:Arial,sans-serif;background:#f0f0e8;margin:0}
+  .header{background:#1a3055;color:white;padding:10px 20px}
+  .container{max-width:600px;margin:40px auto;background:white;padding:30px;border:2px solid #4a7a4a;text-align:center}
+  .ref-box{background:#e8f4e8;border:2px dashed #4a7a4a;padding:15px;margin:20px 0;font-size:22px;font-family:monospace;font-weight:bold;letter-spacing:2px}
+  .detail-row{display:flex;justify-content:space-between;font-size:13px;padding:4px 0;border-bottom:1px solid #eee}
+  .btn{display:inline-block;padding:8px 20px;background:#1a3055;color:white;text-decoration:none;font-size:13px;margin:5px}
+</style>
+</head>
+<body>
+<div class="header"><h1>🏛️ Driving Licence Renewal — Receipt</h1></div>
+<div class="container">
+  <div style="font-size:40px;">✅</div>
+  <h2 style="color:#4a7a4a;font-size:17px;">Payment Successful! DL Renewal Confirmed.</h2>
+  <div class="ref-box">{{ ref_no }}</div>
+  <div style="text-align:left;margin:15px 0">
+    <div class="detail-row"><span>Date</span><span>{{ date }}</span></div>
+    <div class="detail-row"><span>Appointment</span><span>{{ data.get('slot','N/A') }}</span></div>
+    <div class="detail-row"><span>Fee Paid</span><span>{{ data.get('fee','₹400') }}</span></div>
+    <div class="detail-row"><span>Status</span><span style="color:green">🟢 Confirmed</span></div>
+  </div>
+  <p style="font-size:12px;color:#555">Bring this reference number and original documents to your appointment.</p>
+  <a class="btn" href="/">Return to Home</a>
+</div>
+</body>
+</html>
+

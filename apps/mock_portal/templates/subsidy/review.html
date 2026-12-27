@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Farm Subsidy — Review</title>
+<style>
+  body{font-family:Arial,sans-serif;background:#f0f0e8;color:#333;margin:0}
+  .header{background:#2d5a1b;color:white;padding:10px 20px}
+  .container{max-width:700px;margin:20px auto;background:white;padding:20px;border:1px solid #ccc}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:15px}
+  td{padding:6px 10px;border-bottom:1px solid #eee}
+  td:first-child{font-weight:bold;width:200px;color:#555}
+  .declaration{background:#fffbcc;border:1px solid #e6c00a;padding:12px;font-size:12px;margin:15px 0}
+  .btn{padding:10px 30px;background:#2d5a1b;color:white;border:none;font-size:14px;cursor:pointer}
+  .error{background:#ffe0e0;border:1px solid red;padding:8px;font-size:12px;margin-bottom:12px;color:#900}
+</style>
+</head>
+<body>
+<div class="header"><h1>🌾 Kisan Subsidy — Review & Declaration</h1></div>
+<div class="container">
+  {% if error %}<div class="error">❌ {{ error }}</div>{% endif %}
+  <p style="font-size:13px;"><strong>Please review all details. Submission is final.</strong></p>
+  <table>
+    <tr><td>Farmer ID</td><td>{{ data.get('farmer_id','N/A') }}</td></tr>
+    <tr><td>Land Area</td><td>{{ data.get('land_area','N/A') }} acres</td></tr>
+    <tr><td>Crop</td><td>{{ data.get('crop','N/A') }}</td></tr>
+    <tr><td>Bank Account</td><td>{{ data.get('bank_account','N/A') }}</td></tr>
+    <tr><td>IFSC</td><td>{{ data.get('ifsc','N/A') }}</td></tr>
+    <tr><td>Documents</td><td>{{ '✅ Uploaded' if data.get('docs_uploaded') else '❌ Missing' }}</td></tr>
+  </table>
+  <div class="declaration">
+    <form method="POST">
+      <p><strong>Declaration:</strong> I hereby declare that all details furnished above are true and correct. I understand that any misrepresentation will result in recovery of subsidy amount along with penalty under applicable laws.</p>
+      <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;margin-top:10px;">
+        <input type="checkbox" name="declaration" value="agreed" style="width:auto;margin-top:2px;" required>
+        <span>I accept the above declaration and confirm the accuracy of all submitted documents.</span>
+      </label>
+      <br>
+      <button class="btn" type="submit">✅ Submit Subsidy Claim</button>
+    </form>
+  </div>
+</div>
+</body>
+</html>
+

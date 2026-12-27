@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>DL Renewal — Step 1</title>
+<style>
+  body{font-family:Arial,sans-serif;background:#f0f0e8;color:#333;margin:0}
+  .header{background:#1a3055;color:white;padding:10px 20px}
+  .header h1{font-size:18px;margin:0}
+  .container{max-width:700px;margin:20px auto;background:white;padding:20px;border:1px solid #ccc}
+  iframe{width:100%;height:400px;border:1px solid #ccc}
+  label{display:block;font-size:13px;margin-bottom:3px;font-weight:bold}
+  input,select{width:100%;padding:6px;font-size:13px;border:1px solid #aaa;margin-bottom:12px;box-sizing:border-box}
+  .btn{padding:8px 24px;background:#1a3055;color:white;border:none;font-size:13px;cursor:pointer}
+  .error{background:#ffe0e0;border:1px solid red;padding:8px;font-size:12px;margin-bottom:12px;color:#900}
+  .note{background:#fffbcc;border:1px solid #e6c00a;padding:8px;font-size:11px;margin-bottom:12px}
+</style>
+</head>
+<body>
+<div class="header"><h1>🏛️ Driving Licence Renewal Portal</h1></div>
+<div class="container">
+  <div class="note">ℹ️ Enter your existing DL number and date of birth to verify your licence details.</div>
+  {% if error %}<div class="error">❌ {{ error }}</div>{% endif %}
+  <form method="POST">
+    <label>Driving Licence Number *</label>
+    <input type="text" name="dl_number" placeholder="e.g. MH-1220110012345" required>
+    <label>Date of Birth *</label>
+    <input type="date" name="dob" required>
+    <label>Registered Mobile Number *</label>
+    <input type="tel" name="mobile" placeholder="10-digit number" maxlength="10" required>
+    <button class="btn" type="submit">Verify &amp; Continue →</button>
+  </form>
+  {% if chaos %}
+  <p style="font-size:11px;color:red;margin-top:10px;">⚠️ Session will expire in 5 minutes. Back button will invalidate your session.</p>
+  {% endif %}
+</div>
+</body>
+</html>
+

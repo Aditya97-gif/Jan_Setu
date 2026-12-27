@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Farm Subsidy — Step 1</title>
+<style>
+  body{font-family:Arial,sans-serif;background:#f0f0e8;color:#333;margin:0}
+  .header{background:#2d5a1b;color:white;padding:10px 20px}
+  .header h1{font-size:18px;margin:0}
+  .container{max-width:700px;margin:20px auto;background:white;padding:20px;border:1px solid #ccc}
+  table{width:100%;border-collapse:collapse}
+  td{padding:6px}
+  td:first-child{width:220px;font-weight:bold;font-size:12px;color:#555;vertical-align:top;padding-top:9px}
+  input,select{width:100%;padding:6px;font-size:13px;border:1px solid #aaa;box-sizing:border-box}
+  .req{color:red}
+  .btn{padding:8px 24px;background:#2d5a1b;color:white;border:none;font-size:13px;cursor:pointer}
+  .error{background:#ffe0e0;border:1px solid red;padding:8px;font-size:12px;margin-bottom:12px;color:#900}
+</style>
+</head>
+<body>
+<div class="header"><h1>🌾 Kisan Input Subsidy Claim Portal</h1></div>
+<div class="container">
+  {% if error %}<div class="error">❌ {{ error }}</div>{% endif %}
+  <form method="POST">
+    <table>
+      <tr><td>Farmer ID / PM-Kisan ID <span class="req">*</span></td>
+          <td><input type="text" name="farmer_id" placeholder="Enter registered Farmer ID" required></td></tr>
+      <tr><td>Land Area (Acres) <span class="req">*</span></td>
+          <td><input type="number" name="land_area_acres" placeholder="e.g. 2.5" step="0.1" min="0.1" required></td></tr>
+      <tr><td>Khasra / Survey Number</td>
+          <td><input type="text" name="khasra_no" placeholder="Land record reference number"></td></tr>
+      <tr><td>Crop Type <span class="req">*</span></td>
+          <td><select name="crop_type" required>
+            <option value="">-- Select Crop --</option>
+            <option value="wheat">Wheat</option>
+            <option value="rice">Rice (Paddy)</option>
+            <option value="cotton">Cotton</option>
+            <option value="sugarcane">Sugarcane</option>
+            <option value="maize">Maize</option>
+            <option value="soybean">Soybean</option>
+            <option value="other">Other</option>
+          </select></td></tr>
+      <tr><td>Season</td>
+          <td><select name="season">
+            <option value="kharif">Kharif 2026</option>
+            <option value="rabi">Rabi 2026–27</option>
+          </select></td></tr>
+    </table>
+    <br>
+    <button class="btn" type="submit">Next → Bank Details</button>
+  </form>
+</div>
+</body>
+</html>
+

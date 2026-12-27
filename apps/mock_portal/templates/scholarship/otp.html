@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>OTP Verification</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f0f0e8; color: #333; margin: 0; }
+    .header { background: #1a3055; color: white; padding: 10px 20px; }
+    .header h1 { font-size: 18px; margin: 0; }
+    .container { max-width: 500px; margin: 40px auto; background: white; padding: 30px; border: 1px solid #ccc; text-align: center; }
+    input[type=text] { padding: 10px; font-size: 20px; letter-spacing: 8px; text-align: center; width: 200px; border: 2px solid #1a3055; }
+    .btn { padding: 8px 24px; background: #1a3055; color: white; border: none; font-size: 13px; cursor: pointer; margin-top: 15px; }
+    .error { background: #ffe0e0; border: 1px solid red; padding: 8px; font-size: 12px; margin-bottom: 12px; color: #900; }
+  </style>
+</head>
+<body>
+<div class="header"><h1>🏛️ OTP Verification</h1></div>
+<div class="container">
+  <p style="font-size:14px;">An OTP has been sent to your registered mobile number ending in <strong>****7890</strong>.</p>
+  {% if error %}<div class="error">❌ {{ error }}</div>{% endif %}
+  <form method="POST">
+    <label style="font-size:13px;font-weight:bold;">Enter OTP</label><br><br>
+    <input type="text" name="otp" maxlength="6" placeholder="------" autocomplete="one-time-code" required>
+    <br>
+    <button class="btn" type="submit">Verify OTP</button>
+  </form>
+  <p style="font-size:11px;color:#777;margin-top:15px;">
+    Didn't receive? <a href="/dev/otp-inbox">Check Dev Inbox</a> | Resend OTP (wait 30s)
+  </p>
+  {% if chaos %}
+  <p style="font-size:11px;color:red;">⚠️ Chaos Mode: Session will expire in ~5 minutes.</p>
+  {% endif %}
+</div>
+</body>
+</html>
+

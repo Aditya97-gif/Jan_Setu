@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>State Scholarship Portal — Step 2</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f0f0e8; color: #333; margin: 0; }
+    .header { background: #1a3055; color: white; padding: 10px 20px; }
+    .header h1 { font-size: 18px; margin: 0; }
+    .container { max-width: 700px; margin: 20px auto; background: white; padding: 20px; border: 1px solid #ccc; }
+    .step-bar { display: flex; gap: 0; margin-bottom: 20px; }
+    .step { flex: 1; padding: 6px; text-align: center; font-size: 11px; background: #e0e0e0; border-right: 1px solid #ccc; }
+    .step.active { background: #1a3055; color: white; }
+    .step.done { background: #4a7a4a; color: white; }
+    label { display: block; font-size: 13px; margin-bottom: 3px; font-weight: bold; }
+    input, select { width: 100%; padding: 6px; font-size: 13px; border: 1px solid #aaa; margin-bottom: 12px; box-sizing: border-box; }
+    .req { color: red; }
+    .btn { padding: 8px 24px; background: #1a3055; color: white; border: none; font-size: 13px; cursor: pointer; }
+    .error { background: #ffe0e0; border: 1px solid red; padding: 8px; font-size: 12px; margin-bottom: 12px; color: #900; }
+    .note { background: #fffbcc; border: 1px solid #e6c00a; padding: 8px; font-size: 11px; margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+<div class="header"><h1>🏛️ State Scholarship Portal — Category & Income</h1></div>
+<div class="container">
+  <div class="step-bar">
+    <div class="step done">1. Personal Info ✓</div>
+    <div class="step active">2. Category &amp; Income</div>
+    <div class="step">3. Documents</div>
+    <div class="step">4. OTP Verify</div>
+    <div class="step">5. Review &amp; Submit</div>
+  </div>
+  {% if error %}<div class="error">❌ {{ error }}</div>{% endif %}
+  <div class="note">ℹ️ Select your state first. District and block options will load accordingly.</div>
+  <form method="POST">
+    <label for="state">State <span class="req">*</span></label>
+    <select id="state" name="state" required onchange="loadDistricts(this.value)">
+      <option value="">-- Select State --</option>
+      {% for s in states %}
+      <option value="{{ s }}">{{ s }}</option>
+      {% endfor %}
+    </select>
+
+    <label for="district">District <span class="req">*</span></label>
+    <select id="district" name="district" required>
+      <option value="">-- Select State First --</option>
+    </select>
+
+    <label for="category">Category <span class="req">*</span></label>
+    <select id="category" name="category" required onchange="showConditional(this.value)">
+      <option value="">-- Select Category --</option>
+      <option value="SC">Scheduled Caste (SC)</option>
+      <option value="ST">Scheduled Tribe (ST)</option>
+      <option value="OBC">Other Backward Class (OBC)</option>
+      <option value="EWS">Economically Weaker Section (EWS)</option>
+      <option value="General">General</option>
+    </select>
+
+    <div id="caste-cert-row" style="display:none">
+      <label for="caste_cert_no">Caste Certificate Number <span class="req">*</span></label>
+      <input type="text" id="caste_cert_no" name="caste_cert_no" placeholder="Certificate number from issuing authority">
+    </div>
+
+    <label for="annual_income">Annual Family Income (₹) <span class="req">*</span></label>
+    <input type="number" id="annual_income" name="annual_income" placeholder="e.g. 250000" min="0" max="9999999" required>
+
+    <label for="institution">Institution Name <span class="req">*</span></label>
+    <input type="text" id="institution" name="institution" placeholder="College/University name" required>
+
+    <label for="course">Course / Programme <span class="req">*</span></label>
+    <input type="text" id="course" name="course" placeholder="e.g. B.Tech CSE" required>
+
+    <button class="btn" type="submit">Next → Step 3</button>
+  </form>
+</div>
+<script>
+const districts = {
+  "Maharashtra": ["Mumbai","Pune","Nagpur","Nashik","Aurangabad","Solapur","Thane","Kolhapur"],
+  "Karnataka": ["Bengaluru","Mysuru","Hubli-Dharwad","Mangaluru","Belagavi","Kalaburagi"],
+  "West Bengal": ["Kolkata","Howrah","Darjeeling","Siliguri","Durgapur","Asansol","Malda"],
+  "default": ["District 1","District 2","District 3","District 4","District 5"]
+};
+function loadDistricts(state) {
+  const sel = document.getElementById('district');
+  sel.innerHTML = '<option value="">-- Select District --</option>';
+  const list = districts[state] || districts['default'];
+  list.forEach(d => { const o = document.createElement('option'); o.value = d; o.text = d; sel.add(o); });
+}
+function showConditional(cat) {
+  document.getElementById('caste-cert-row').style.display = ['SC','ST','OBC'].includes(cat) ? '' : 'none';
+}
+</script>
+</body>
+</html>
+

@@ -1,0 +1,103 @@
+{
+  "en": {
+    "nav": {
+      "home": "Home",
+      "policylens": "PolicyLens",
+      "report": "Report Issue",
+      "services": "Services",
+      "verify": "Verify",
+      "dashboard": "Dashboard",
+      "login": "Login",
+      "logout": "Logout",
+      "profile": "My Profile"
+    },
+    "home": {
+      "hero_title": "Bridging Citizens & Governance",
+      "hero_subtitle": "AI-powered civic platform connecting you to government services with transparency and accessibility.",
+      "modules": {
+        "policylens": {
+          "title": "PolicyLens",
+          "desc": "Understand government policies in plain language. Check your eligibility instantly."
+        },
+        "fixmycity": {
+          "title": "FixMyCity",
+          "desc": "Report civic issues with photos. AI triages and routes to the right authority."
+        },
+        "servicebot": {
+          "title": "ServiceBot",
+          "desc": "Let AI navigate government portals for you. Apply for schemes step by step."
+        },
+        "truthshield": {
+          "title": "TruthShield",
+          "desc": "Verify news and media. AI-powered fact-checking with source citations."
+        }
+      }
+    },
+    "policylens": {
+      "title": "PolicyLens",
+      "subtitle": "Understand policies. Know your rights.",
+      "upload_label": "Upload Policy Document",
+      "upload_hint": "PDF, DOCX, TXT — max 20MB",
+      "eligibility_title": "Eligibility Check",
+      "qa_placeholder": "Ask a question about this policy…",
+      "ask_button": "Ask",
+      "translate_label": "Translate to",
+      "listen_button": "Listen",
+      "eligible": "You are eligible",
+      "not_eligible": "You are not eligible",
+      "likely_eligible": "Likely eligible — verify details"
+    },
+    "fixmycity": {
+      "title": "Report a Civic Issue",
+      "subtitle": "Snap a photo. We'll route it to the right authority.",
+      "photo_label": "Add Photos",
+      "photo_hint": "Drag & drop or click — max 5 photos, 10MB each",
+      "category_label": "Issue Category",
+      "description_label": "Description (optional)",
+      "location_label": "Location",
+      "submit_button": "Submit Report",
+      "submitted": "Report submitted!",
+      "ticket_id": "Ticket ID"
+    },
+    "servicebot": {
+      "title": "ServiceBot",
+      "subtitle": "AI-guided government service applications.",
+      "consent_title": "Data Consent",
+      "consent_body": "ServiceBot will fill government portal forms using your profile data. It operates on a mock portal only. No real government systems are accessed.",
+      "consent_agree": "I understand and consent",
+      "run_button": "Start Application",
+      "step_running": "Running step…",
+      "step_needs_human": "Your input needed",
+      "confirm_submit": "Confirm Submission",
+      "confirm_body": "Please review the form before submitting. This action cannot be undone."
+    },
+    "truthshield": {
+      "title": "TruthShield",
+      "subtitle": "Verify claims and media authenticity.",
+      "text_tab": "Text / News",
+      "media_tab": "Image / Video",
+      "text_placeholder": "Paste text, news headline, or social media post to verify…",
+      "verify_button": "Verify",
+      "verdict": {
+        "supported": "Supported",
+        "likely_true": "Likely True",
+        "unverifiable": "Unverifiable",
+        "likely_false": "Likely False",
+        "contradicted": "Contradicted"
+      },
+      "disclaimer": "AI analysis — always cross-check with original sources."
+    },
+    "common": {
+      "loading": "Loading…",
+      "error": "Something went wrong. Please try again.",
+      "retry": "Retry",
+      "cancel": "Cancel",
+      "submit": "Submit",
+      "back": "Back",
+      "next": "Next",
+      "done": "Done",
+      "ai_disclaimer": "AI-generated — verify with official sources",
+      "mock_badge": "Demo Mode"
+    }
+  }
+}

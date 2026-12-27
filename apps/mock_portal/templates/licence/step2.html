@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>DL Renewal — Appointment</title>
+<style>
+  body{font-family:Arial,sans-serif;background:#f0f0e8;color:#333;margin:0}
+  .header{background:#1a3055;color:white;padding:10px 20px}
+  .header h1{font-size:18px;margin:0}
+  .container{max-width:700px;margin:20px auto;background:white;padding:20px;border:1px solid #ccc}
+  label{display:block;font-size:13px;margin-bottom:3px;font-weight:bold}
+  select{width:100%;padding:6px;font-size:13px;border:1px solid #aaa;margin-bottom:12px;box-sizing:border-box}
+  .btn{padding:8px 24px;background:#1a3055;color:white;border:none;font-size:13px;cursor:pointer}
+  .error{background:#ffe0e0;border:1px solid red;padding:8px;font-size:12px;margin-bottom:12px;color:#900}
+  .slot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:15px}
+  .slot{border:1px solid #ccc;padding:8px;text-align:center;font-size:12px;cursor:pointer;border-radius:3px}
+  .slot input{display:none}
+  .slot:has(input:checked){background:#1a3055;color:white;border-color:#1a3055}
+</style>
+</head>
+<body>
+<div class="header"><h1>🏛️ DL Renewal — Book Appointment</h1></div>
+<div class="container">
+  <p style="font-size:13px;">DL No: <strong>{{ data.dl_number }}</strong> | Fee: <strong>{{ data.fee }}</strong></p>
+  {% if error %}<div class="error">❌ {{ error }}</div>{% endif %}
+  <form method="POST">
+    <label>Select Appointment Slot *</label>
+    <div class="slot-grid">
+      {% for slot in slots %}
+      <label class="slot">
+        <input type="radio" name="slot" value="{{ slot }}" required>
+        {{ slot }}
+      </label>
+      {% endfor %}
+    </div>
+    <button class="btn" type="submit">Proceed to Payment →</button>
+  </form>
+</div>
+</body>
+</html>
+

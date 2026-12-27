@@ -1,0 +1,38 @@
+[
+  {
+    "id": "ec-001",
+    "doc_id": "seed-001",
+    "answers": {"income": 350000, "age": 20, "category": "OBC", "state": "Maharashtra"},
+    "expected_result": "eligible",
+    "reason": "Income well below ₹8L limit, age under 25, valid category"
+  },
+  {
+    "id": "ec-002",
+    "doc_id": "seed-001",
+    "answers": {"income": 1200000, "age": 22, "category": "General", "state": "Delhi"},
+    "expected_result": "not_eligible",
+    "reason": "Income ₹12L exceeds ₹8L limit"
+  },
+  {
+    "id": "ec-003",
+    "doc_id": "seed-001",
+    "answers": {"income": 800000, "age": 25, "category": "SC", "state": "Tamil Nadu"},
+    "expected_result": "eligible",
+    "reason": "Exactly at boundary — should be eligible (lte)"
+  },
+  {
+    "id": "ec-004",
+    "doc_id": "seed-001",
+    "answers": {"income": 500000, "age": 28, "category": "ST", "state": "Assam"},
+    "expected_result": "not_eligible",
+    "reason": "Age 28 exceeds 25 limit"
+  },
+  {
+    "id": "ec-005",
+    "doc_id": "seed-001",
+    "answers": {"income": 600000, "age": 19, "category": "EWS", "state": "UP"},
+    "expected_result": "eligible",
+    "reason": "All criteria met"
+  }
+]
+

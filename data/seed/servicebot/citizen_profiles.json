@@ -1,0 +1,26 @@
+[
+  {"id": "P001", "name": "Asha Mandal", "dob": "2004-03-15", "state": "West Bengal", "district": "Malda",
+   "category": "OBC", "annual_income": 320000, "institution": "Malda College", "course": "B.Sc Botany",
+   "aadhaar": "XXXX-XXXX-1234", "mobile": "98765XXXXX",
+   "bank_account": "XXXXXXXXX5678", "ifsc": "SBIN0001234", "bank": "State Bank of India"},
+
+  {"id": "P002", "name": "Ravi Shankar Gupta", "dob": "1982-07-22", "state": "Maharashtra", "district": "Pune",
+   "category": "General", "dl_number": "MH-12-20110089765", "mobile": "91234XXXXX",
+   "business_name": "Gupta Hardware", "gst_no": "27AABCG1234A1Z5"},
+
+  {"id": "P003", "name": "Meera Devi", "dob": "1975-11-08", "state": "Uttar Pradesh", "district": "Lucknow",
+   "category": "SC", "farmer_id": "PMKISAN-UP-2024-009876",
+   "land_area_acres": 3.5, "crop_type": "wheat",
+   "khasra_no": "123/2B", "bank_account": "XXXXXXXXX2345", "ifsc": "BKID0001234", "bank": "Bank of India"},
+
+  {"id": "P004", "name": "Arjun Singh Rawat", "dob": "1999-05-20", "state": "Rajasthan", "district": "Jaipur",
+   "category": "ST", "annual_income": 180000, "institution": "University of Rajasthan", "course": "B.A. History",
+   "aadhaar": "XXXX-XXXX-5678", "mobile": "87654XXXXX",
+   "bank_account": "XXXXXXXXX9012", "ifsc": "CNRB0001234", "bank": "Canara Bank"},
+
+  {"id": "P005", "name": "Fatima Begum", "dob": "2001-09-30", "state": "Bihar", "district": "Patna",
+   "category": "EWS", "annual_income": 450000, "institution": "Patna Women's College", "course": "B.Com",
+   "aadhaar": "XXXX-XXXX-9012", "mobile": "76543XXXXX",
+   "bank_account": "XXXXXXXXX3456", "ifsc": "PUNB0001234", "bank": "Punjab National Bank"}
+]
+

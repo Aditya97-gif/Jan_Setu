@@ -1,0 +1,88 @@
+service_id: licence_renewal
+name: Driving Licence Renewal
+description: Renew an expired or expiring driving licence online
+category: transport
+portal_url: http://mock_portal:5050
+estimated_minutes: 8
+
+required_fields:
+  - field: licence_number
+    portal_label: Licence Number
+    type: text
+    required: true
+  - field: full_name
+    portal_label: Full Name
+    type: text
+    required: true
+  - field: dob
+    portal_label: Date of Birth
+    type: date
+    required: true
+  - field: mobile
+    portal_label: Mobile Number
+    type: tel
+    required: true
+  - field: address
+    portal_label: Current Address
+    type: text
+    required: true
+
+steps:
+  - step_id: l1_navigate
+    action: navigate
+    target: /licence
+    description: Navigate to licence renewal step 1
+
+  - step_id: l2_fill_licence
+    action: type
+    selector: "#licence_number"
+    value_from_field: licence_number
+    description: Enter licence number
+
+  - step_id: l3_fill_dob
+    action: type
+    selector: "#dob"
+    value_from_field: dob
+    description: Enter date of birth
+
+  - step_id: l4_submit_step1
+    action: click
+    selector: "button[type=submit]"
+    description: Submit step 1 (fetch licence details)
+
+  - step_id: l5_address
+    action: type
+    selector: "#address"
+    value_from_field: address
+    description: Update address
+
+  - step_id: l6_mobile
+    action: type
+    selector: "#mobile"
+    value_from_field: mobile
+    description: Update mobile number
+
+  - step_id: l7_submit_step2
+    action: click
+    selector: "button[type=submit]"
+    description: Submit step 2 (address update)
+
+  - step_id: l8_payment
+    action: navigate
+    target: /licence/payment
+    description: Navigate to payment page
+
+  - step_id: l9_human_review
+    action: ask_human
+    prompt: "Ready to proceed to payment of ₹200. Confirm?"
+    description: Payment confirmation gate
+
+  - step_id: l10_pay
+    action: click
+    selector: "#pay_now"
+    description: Confirm payment
+
+  - step_id: l11_extract_receipt
+    action: extract_receipt
+    description: Extract receipt with reference number
+

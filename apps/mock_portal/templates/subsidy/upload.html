@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Farm Subsidy — Upload Documents</title>
+<style>
+  body{font-family:Arial,sans-serif;background:#f0f0e8;color:#333;margin:0}
+  .header{background:#2d5a1b;color:white;padding:10px 20px}
+  .container{max-width:700px;margin:20px auto;background:white;padding:20px;border:1px solid #ccc}
+  label{display:block;font-size:13px;font-weight:bold;margin:10px 0 3px}
+  input[type=file]{width:100%;padding:4px;font-size:12px;border:1px solid #aaa;margin-bottom:5px}
+  .btn{padding:8px 24px;background:#2d5a1b;color:white;border:none;font-size:13px;cursor:pointer;margin-top:15px}
+  .error{background:#ffe0e0;border:1px solid red;padding:8px;font-size:12px;margin-bottom:12px;color:#900}
+  .limit{font-size:11px;color:#777;margin-bottom:10px}
+</style>
+</head>
+<body>
+<div class="header"><h1>🌾 Kisan Subsidy — Document Upload</h1></div>
+<div class="container">
+  {% if error %}<div class="error">❌ {{ error }}</div>{% endif %}
+  <form method="POST" enctype="multipart/form-data">
+    <label>Land Record / 7/12 Extract (PDF) *</label>
+    <div class="limit">⚠️ Max size: 200 KB. Only PDF accepted.</div>
+    <input type="file" name="land_record" accept=".pdf" required>
+
+    <label>Bank Passbook (first page, PDF or JPG) *</label>
+    <div class="limit">⚠️ Max size: 200 KB. PDF or JPG accepted.</div>
+    <input type="file" name="passbook" accept=".pdf,.jpg,.jpeg" required>
+
+    <label>Farmer Photo (passport size, JPG)</label>
+    <div class="limit">Size: 20–50 KB. JPG only.</div>
+    <input type="file" name="farmer_photo" accept=".jpg,.jpeg">
+
+    <button class="btn" type="submit">Next → Review &amp; Declare</button>
+  </form>
+</div>
+</body>
+</html>
+

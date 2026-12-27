@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>DL Renewal — Payment</title>
+<style>
+  body{font-family:Arial,sans-serif;background:#f0f0e8;color:#333;margin:0}
+  .header{background:#1a3055;color:white;padding:10px 20px}
+  .container{max-width:500px;margin:40px auto;background:white;padding:25px;border:1px solid #ccc;text-align:center}
+  .amount{font-size:32px;color:#1a3055;font-weight:bold;margin:15px 0}
+  .btn{padding:10px 30px;background:#4a7a4a;color:white;border:none;font-size:15px;font-weight:bold;cursor:pointer;margin-top:10px}
+  .payment-methods{display:flex;gap:10px;justify-content:center;margin:15px 0}
+  .pm{border:1px solid #ccc;padding:8px 12px;font-size:12px;border-radius:3px;cursor:pointer}
+  .pm.active{border-color:#1a3055;background:#e8f0fc}
+</style>
+</head>
+<body>
+<div class="header"><h1>🏛️ DL Renewal — Payment Gateway</h1></div>
+<div class="container">
+  <p style="font-size:13px;">Slot: <strong>{{ data.slot }}</strong></p>
+  <p style="font-size:13px;">Renewal Fee:</p>
+  <div class="amount">{{ data.fee }}</div>
+  <div class="payment-methods">
+    <div class="pm active">💳 UPI</div>
+    <div class="pm">🏦 Net Banking</div>
+    <div class="pm">💰 Debit Card</div>
+  </div>
+  <form method="POST">
+    <input type="text" placeholder="UPI ID (e.g. citizen@upi)" style="width:100%;padding:7px;font-size:13px;border:1px solid #aaa;box-sizing:border-box;margin-bottom:10px;">
+    <button class="btn" type="submit">Pay ₹400 →</button>
+  </form>
+  <p style="font-size:11px;color:#777;margin-top:10px;">Payments secured by Government Payment Gateway. Do not share OTP with anyone.</p>
+</div>
+</body>
+</html>
+

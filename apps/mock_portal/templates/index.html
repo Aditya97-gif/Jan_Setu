@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Government Services Portal — Jan Setu Mock</title>
+  <style>
+    /* Deliberately dated government portal aesthetic */
+    body { font-family: Arial, sans-serif; background: #f0f0e8; color: #333; margin: 0; }
+    .header { background: #1a3055; color: white; padding: 10px 20px; }
+    .header h1 { font-size: 18px; margin: 0; }
+    .header p { font-size: 11px; margin: 2px 0 0; color: #aac; }
+    .nav { background: #2a4f7a; padding: 5px 20px; }
+    .nav a { color: #cdf; text-decoration: none; font-size: 12px; margin-right: 15px; }
+    .container { max-width: 960px; margin: 20px auto; padding: 0 20px; }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 20px; }
+    .service-card { background: white; border: 1px solid #ccc; padding: 15px; border-radius: 4px; }
+    .service-card h3 { font-size: 14px; color: #1a3055; margin: 0 0 8px; }
+    .service-card p { font-size: 12px; color: #555; margin: 0 0 10px; }
+    .btn { display: inline-block; padding: 6px 16px; background: #1a3055; color: white;
+           text-decoration: none; font-size: 12px; border-radius: 3px; }
+    .btn:hover { background: #2a4f7a; }
+    .notice { background: #fffbcc; border: 1px solid #e6c00a; padding: 8px 12px; font-size: 12px; margin-bottom: 15px; }
+    .footer { background: #1a3055; color: #aac; font-size: 11px; text-align: center; padding: 10px; margin-top: 40px; }
+    .chaos-badge { background: red; color: white; font-size: 10px; padding: 2px 6px; border-radius: 10px; }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🏛️ Government e-Services Portal
+    {% if chaos %}<span class="chaos-badge">CHAOS MODE</span>{% endif %}
+  </h1>
+  <p>Integrated Government Services Delivery System · Jan Setu Mock Portal v2.4.1</p>
+</div>
+<div class="nav">
+  <a href="/">Home</a>
+  <a href="/scholarship">Scholarship</a>
+  <a href="/licence">Driving Licence</a>
+  <a href="/subsidy">Farm Subsidy</a>
+  <a href="/dev/otp-inbox">Dev: OTP Inbox</a>
+</div>
+
+<div class="container">
+  <div class="notice">
+    ⚠️ This portal is best viewed in Internet Explorer 11. For technical support, call 1800-XXX-XXXX (Mon–Fri, 10am–5pm).
+    This is a <strong>mock portal</strong> for Jan Setu ServiceBot testing.
+  </div>
+
+  <h2 style="font-size:16px; color:#1a3055;">Available Services</h2>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <h3>🎓 State Scholarship</h3>
+      <p>Apply for merit/need-based scholarships for SC/ST/OBC students. Multi-step wizard.</p>
+      <a class="btn" href="/scholarship{% if chaos %}?chaos=1{% endif %}">Apply Now →</a>
+    </div>
+    <div class="service-card">
+      <h3>🚗 Driving Licence Renewal</h3>
+      <p>Renew your driving licence. Book an appointment and pay the renewal fee online.</p>
+      <a class="btn" href="/licence{% if chaos %}?chaos=1{% endif %}">Renew Now →</a>
+    </div>
+    <div class="service-card">
+      <h3>🌾 Farm Subsidy Claim</h3>
+      <p>Submit your Kisan input subsidy claim. Upload land records and bank details.</p>
+      <a class="btn" href="/subsidy{% if chaos %}?chaos=1{% endif %}">Claim Now →</a>
+    </div>
+  </div>
+
+  {% if chaos %}
+  <div style="background:#ffe0e0;border:1px solid red;padding:10px;margin-top:20px;font-size:12px;">
+    ⚡ <strong>Chaos Mode Active</strong> — random session expiry, CAPTCHAs, popups and file-size limits are enabled.
+    <a href="/">Disable chaos</a>
+  </div>
+  {% else %}
+  <p style="margin-top:20px;font-size:12px;color:#777;">
+    <a href="/?chaos=1">Enable chaos mode</a> to simulate real-portal obstacles for ServiceBot testing.
+  </p>
+  {% endif %}
+</div>
+
+<div class="footer">
+  National e-Governance Division · Ministry of Electronics &amp; Information Technology · Government of India<br>
+  (This is a simulated portal for Jan Setu project demo purposes only. No real data is processed.)
+</div>
+
+</body>
+</html>
+

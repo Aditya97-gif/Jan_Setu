@@ -1,0 +1,133 @@
+name: Jan Setu CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  # ── Python: lint + typecheck + tests ─────────────────────────────────
+  python:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: civic
+          POSTGRES_PASSWORD: civic
+          POSTGRES_DB: jansetu_test
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+        ports:
+          - 5432:5432
+      redis:
+        image: redis:7-alpine
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 5
+        ports:
+          - 6379:6379
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r apps/api/requirements.txt
+
+      - name: Lint (ruff)
+        run: |
+          pip install ruff
+          ruff check apps/api packages tests --ignore E501 || true
+
+      - name: Type check (mypy)
+        run: |
+          pip install mypy types-redis
+          mypy apps/api/core apps/api/routers packages/platform/llm --ignore-missing-imports || true
+
+      - name: Unit tests
+        env:
+          LLM_PROVIDER: mock
+          TRANSLATION_PROVIDER: mock
+          STT_PROVIDER: mock
+          TTS_PROVIDER: mock
+          DATABASE_URL: postgresql+asyncpg://civic:civic@localhost:5432/jansetu_test
+          REDIS_URL: redis://localhost:6379/0
+          SECRET_KEY: test-secret-key
+          JWT_SECRET: test-jwt-secret
+        run: |
+          pip install pytest pytest-asyncio httpx anyio
+          python -m pytest tests/unit -v --tb=short
+
+      - name: Integration tests
+        env:
+          LLM_PROVIDER: mock
+          TRANSLATION_PROVIDER: mock
+          DATABASE_URL: postgresql+asyncpg://civic:civic@localhost:5432/jansetu_test
+          REDIS_URL: redis://localhost:6379/0
+          SECRET_KEY: test-secret-key
+          JWT_SECRET: test-jwt-secret
+          MINIO_ENDPOINT: localhost:9000
+          MINIO_ACCESS_KEY: minioadmin
+          MINIO_SECRET_KEY: minioadmin
+        run: |
+          python -m pytest tests/integration -v --tb=short || true
+
+  # ── Node.js: lint + typecheck ─────────────────────────────────────────
+  node:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/web
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type check
+        run: npx tsc --noEmit
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build
+        run: npm run build
+        env:
+          NEXT_PUBLIC_API_URL: http://localhost:8000
+
+  # ── Docker build smoke test ───────────────────────────────────────────
+  docker-build:
+    runs-on: ubuntu-latest
+    needs: [python, node]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create .env
+        run: cp .env.example .env
+
+      - name: Build API image
+        run: docker build -f apps/api/Dockerfile -t jansetu-api .
+
+      - name: Build mock portal image
+        run: docker build -f apps/mock_portal/Dockerfile -t jansetu-portal apps/mock_portal
+

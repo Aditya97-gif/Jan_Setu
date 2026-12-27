@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Subsidy Claim Receipt</title>
+<style>
+  body{font-family:Arial,sans-serif;background:#f0f0e8;margin:0}
+  .header{background:#2d5a1b;color:white;padding:10px 20px}
+  .container{max-width:600px;margin:40px auto;background:white;padding:30px;border:2px solid #2d5a1b;text-align:center}
+  .ref-box{background:#e8f4e8;border:2px dashed #2d5a1b;padding:15px;margin:20px 0;font-size:22px;font-family:monospace;font-weight:bold;letter-spacing:2px}
+  .detail-row{display:flex;justify-content:space-between;font-size:13px;padding:4px 0;border-bottom:1px solid #eee}
+  .btn{display:inline-block;padding:8px 20px;background:#2d5a1b;color:white;text-decoration:none;font-size:13px;margin:5px}
+</style>
+</head>
+<body>
+<div class="header"><h1>🌾 Farm Subsidy Claim — Receipt</h1></div>
+<div class="container">
+  <div style="font-size:40px">✅</div>
+  <h2 style="color:#2d5a1b;font-size:17px">Subsidy Claim Submitted Successfully!</h2>
+  <p style="font-size:13px">Your claim is under review. Funds will be credited within 30–45 days.</p>
+  <div class="ref-box">{{ ref_no }}</div>
+  <div style="text-align:left;margin:15px 0">
+    <div class="detail-row"><span>Submission Date</span><span>{{ date }}</span></div>
+    <div class="detail-row"><span>Status</span><span style="color:orange">🟡 Disbursement Pending</span></div>
+    <div class="detail-row"><span>Expected Credit</span><span>30–45 working days</span></div>
+  </div>
+  <a class="btn" href="/status/{{ ref_no }}">Check Status</a>
+  <a class="btn" href="/">Return to Home</a>
+  <div style="background:#fff8e0;border:1px solid #e6c00a;padding:8px;font-size:11px;margin-top:15px;text-align:left">
+    🤖 <strong>Jan Setu ServiceBot:</strong> Claim submitted autonomously. Ref: <code>{{ ref_no }}</code> — logged in audit trail.
+  </div>
+</div>
+</body>
+</html>
+
